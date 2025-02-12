@@ -8,6 +8,9 @@ import {
   useApplyAttributeChange,
   useInstructions,
   useTranslate,
+  useSubscription,
+  useDiscountAllocations,
+  useDiscountCodes
 } from "@shopify/ui-extensions-react/checkout";
 
 // 1. Choose an extension target
@@ -20,6 +23,22 @@ function Extension() {
   const { extension } = useApi();
   const instructions = useInstructions();
   const applyAttributeChange = useApplyAttributeChange();
+  const { query } = useApi();
+  const discountAllocations = useDiscountAllocations();
+  const discountCodes = useDiscountCodes();
+  console.log('debug discountAllocations', discountAllocations);
+  console.log('debug discountCodes', discountCodes);
+
+  // console.log('aaaaaaaaaaaaaaaaaa', query.discountCodes);
+
+ // Subscribe to applied discount codes and customer email
+  // const discountCodes = useSubscription(query.discountCodes);
+  // const email = useSubscription(query.customerEmail);
+  // const automaticDiscounts = useSubscription(query.automaticDiscounts);
+
+  // console.log('debug discountcodes', discountCodes);
+  // console.log('debug email', email);
+  // console.log('debug automaticDiscounts', automaticDiscounts);
 
 
   // 2. Check instructions for feature availability, see https://shopify.dev/docs/api/checkout-ui-extensions/apis/cart-instructions for details
