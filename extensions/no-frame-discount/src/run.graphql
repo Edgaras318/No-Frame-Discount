@@ -1,14 +1,6 @@
 query RunInput {
   cart {
-    buyerIdentity {
-      customer {
-        email 
-        hasTags(tags: ["no_frame_discount_applicable"]) {
-          tag
-          hasTag
-        }
-      }
-    }
+    
     lines {
       id
       quantity
@@ -19,6 +11,9 @@ query RunInput {
       }
       
       no_frame_price: attribute(key: "__no_frame_price") {
+        value
+      }
+      no_frame_eligible: attribute(key: "__no_frame_eligible") {
         value
       }
     }

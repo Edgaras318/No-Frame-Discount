@@ -19,18 +19,7 @@ const EMPTY_DISCOUNT = {
  * @returns {FunctionRunResult}
  */
 export function run(input) {
-  let eligibleCustomer = false;
-  if(input.cart.buyerIdentity?.customer?.hasTags) {
-    for(const customerHasTag of input.cart.buyerIdentity?.customer?.hasTags) {
-      if(customerHasTag.tag === 'no_frame_discount_applicable' && customerHasTag.hasTag) {
-        eligibleCustomer = true;
-      } 
-    }
-  }
-  if(!eligibleCustomer) {
-    return EMPTY_DISCOUNT;
-  }
-  const targets = input.cart.lines.filter((line) => line.no_frame_price)
+  const targets = input.cart.lines.filter((line) => (line.no_frame_price && line.no_frame_eligible && line.no_frame_eligible.value === 'Yes'))
   .map((line) => {
     const currentAmount = parseFloat(line.cost.totalAmount.amount) * 100;
     const noFramePrice = parseFloat(line.no_frame_price?.value ? line.no_frame_price.value : line.cost.totalAmount.amount);
