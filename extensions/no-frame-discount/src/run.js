@@ -22,7 +22,7 @@ export function run(input) {
   const targets = input.cart.lines.filter((line) => (line.no_frame_price && line.no_frame_eligible && line.no_frame_eligible.value === 'Yes'))
   .map((line) => {
     const currentAmount = parseFloat(line.cost.totalAmount.amount) * 100;
-    const noFramePrice = parseFloat(line.no_frame_price?.value ? line.no_frame_price.value : line.cost.totalAmount.amount);
+    const noFramePrice = parseFloat(line.no_frame_price?.value ? line.no_frame_price.value : line.cost.totalAmount.amount) * line.quantity;
     const percent = (currentAmount - noFramePrice) / 100.0;
     return ({
       targets: [

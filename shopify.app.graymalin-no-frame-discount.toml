@@ -1,0 +1,21 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "cca692403fd07b04934745e8b2d6524e"
+application_url = "https://graymalin-discount--development.gadget.app/api/shopify/install-or-render"
+embedded = true
+name = "GrayMalin No Frame Discount"
+handle = "graymalin-no-frame-discount-1"
+
+[webhooks]
+api_version = "2025-01"
+
+[auth]
+redirect_urls = [
+  "https://graymalin-discount--development.gadget.app/api/connections/auth/shopify/callback"
+]
+
+[pos]
+embedded = false
+
+[build]
+include_config_on_deploy = true
